@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentx"
+version = "0.1.0"
+description = "AgentX starter: experimental comparison of distributed MCP (one process per tool) vs monolithic in-process tools."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "AgentX POC" }]
+keywords = ["agentx", "mcp", "agentic", "faas"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+agentx = "agentx.cli:main"
+
+[project.entry-points."agentx.tools"]
+echo = "agentx.tools:EchoTool"
+wordcount = "agentx.tools:WordCountTool"
+reverse = "agentx.tools:ReverseTool"
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2509.07595"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agentx = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

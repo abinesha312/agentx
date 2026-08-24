@@ -1,0 +1,7 @@
+[agentx.tools]
+echo = agentx.tools:EchoTool
+reverse = agentx.tools:ReverseTool
+wordcount = agentx.tools:WordCountTool
+
+[console_scripts]
+agentx = agentx.cli:main
